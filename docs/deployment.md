@@ -4,8 +4,8 @@ Saturn has two production targets sharing the same dashboard:
 
 | Target | Build | Output | API |
 | --- | --- | --- | --- |
-| GitHub Pages | `pnpm build:pages` | `pages-dist/` | Built-in encouragement by default; optional Cloudflare URL |
-| Cloudflare Workers | `pnpm build` | `dist/client/` and `dist/server/` | Same-origin `/api/affirmation` |
+| GitHub Pages | `pnpm build:pages` | `pages-dist/` | Local built-in encouragement; no client AI endpoint |
+| Cloudflare Workers | `pnpm build` | `dist/client/` and `dist/server/` | Optional separate `/api/affirmation` server endpoint |
 
 ## GitHub Pages
 
@@ -13,9 +13,9 @@ The site URL is **https://scryingorb.github.io/saturn/**. The repository's Pages
 
 The default base path is `/saturn/`; assets and the favicon use this path. Set `PAGES_BASE_PATH=/` for a custom domain or a user site, and update the workflow accordingly. The Pages artifact contains static files only. Do not upload `dist/server/` to Pages.
 
-Optional AI: after deploying the Cloudflare Worker, add the repository **Actions variable** `SATURN_AFFIRMATION_URL` with the public URL `https://<your-worker-host>/api/affirmation`, then rerun the Pages workflow. This variable is a public URL, never an API key. Until it is configured, the Magic 8 Ball gives labeled built-in encouragement without calling a nonexistent Pages API.
+The redesigned Ask Saturn view generates its built-in encouragement locally and does not call the legacy affirmation API, even if an older Pages workflow variable is configured.
 
-Weather talks directly to the keyless Open-Meteo API. Tasks and mood use local storage on the current origin. Data from localhost or the previous GitHub owner domain does not automatically migrate to the published origin.
+Weather talks directly to the keyless Open-Meteo API. Tasks, daily mood history and preferences use local storage on the current origin. Existing same-origin legacy task and mood records migrate locally. Data from localhost or the previous GitHub owner domain does not automatically migrate to the published origin.
 
 ## Cloudflare Workers
 
@@ -36,7 +36,7 @@ For CI, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub environ
 
 ## Server-only AI credentials
 
-The Worker works without an OpenAI key. To enable paid AI after deploying it, use Cloudflare's secret store:
+The optional standalone Worker affirmation endpoint remains available independently of the redesigned local-only Ask Saturn view. The Worker works without an OpenAI key. If intentionally enabling that separate endpoint, use Cloudflare's secret store:
 
 ```sh
 pnpm exec wrangler secret put OPENAI_API_KEY --name saturn

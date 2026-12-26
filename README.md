@@ -1,79 +1,63 @@
-# Saturn
+# SATURN
 
-React and TypeScript day planner with local task storage, weather lookup, mood check-ins, and focus and breathing timers.
+**Plan your day. Find your calm.** A personal day planner and focus companion combining an illustrated workspace, a flexible task calendar, mood check-ins, and guided moments of rest.
 
-## Overview
+[Try Saturn](https://scryingorb.github.io/saturn/) · [Design story](https://scryingorb.github.io/saturn/story/) · [Portfolio case study](https://scryingorb.dev/saturn/)
 
-Plan your day. Find your calm. Saturn combines weather, daily planning, mood check-ins, focus, breathing, and a positive Magic 8 Ball. Built with React 19, TypeScript, Vite/Vinext, GitHub Pages, and Cloudflare Workers. No desktop packaging exists.
+![Saturn's redesigned Today workspace, captured from the production Pages build](docs/screenshots/saturn-today.png)
 
-## Features
+## Design
 
-- Schedule, complete, remove, and undo removal of daily tasks.
-- Persist tasks and mood check-ins in the current browser.
-- Look up weather by city or explicitly requested device location.
-- Run a 25-minute focus timer and guided breathing session.
-- Use built-in encouragement with an optional server-side AI path.
+Saturn brings daily planning and focused work together. The Today workspace puts the selected task and focus timer side by side, with a navigable calendar and quiet mood and weather controls. Its illustrated daylight and nightfall scenes establish a consistent visual identity across the planner, full-screen focus, breathing, and Ask Saturn views.
 
-## UI Preview
+| Nightfall focus | Mobile planner |
+| --- | --- |
+| ![Nightfall focus session](docs/screenshots/saturn-night.png) | ![Mobile Today workspace](docs/screenshots/saturn-mobile.png) |
 
-**Source-generated UI preview — not an actual application screenshot.** Reconstructed from the UI source, existing styles, and icons without launching the application. Shows the initial empty state before browser hydration, with placeholder date/time and no live weather or saved tasks.
+The screenshots above are from the built React application. The [design story](https://scryingorb.github.io/saturn/story/) documents the original experience, redesign decisions and responsive interactions.
 
-![Saturn main interface — source-generated UI preview](docs/screenshots/main-interface.png)
+## What you can do
 
-## Technologies
+- Plan tasks by day and category (Personal, Work, Wellness, Study), add or edit time and title, complete tasks, and undo removal.
+- Navigate the week and month calendar. Work on a selected task without losing the timer when switching between views.
+- Start, pause, resume, or reset focus sessions of 5, 15, 25, 45, or 60 minutes; take a short break and return to the remaining time.
+- Complete a one-minute guided breathing session, switch between daylight and nightfall, and log one of five illustrated moods per day.
+- Look up live weather by city or explicitly requested device location, or clear the saved city.
+- Ask Saturn for a playful, built-in encouragement prompt. The redesigned interface answers locally; questions are not sent to an AI service.
+- Personalize the display name, scene, and focus duration. Remove sample tasks without deleting your own.
 
-TypeScript, React 19, Vinext, Vite, Tailwind CSS, Cloudflare Workers, browser local storage, and Open-Meteo.
+Planning data and mood history persist in your browser on the current origin. Previous Saturn tasks and mood data migrate locally into the redesigned planner; unreadable or unavailable storage is protected rather than silently overwritten. Timers and Ask Saturn questions remain session-only. No account, cloud sync, or desktop installer is required or provided.
 
-## Getting Started
+## Run locally
 
-Use Node.js 22.13+ and pnpm 11.25.0. Run from this repository's root:
+Requires Node.js 22.13+ and pnpm 11.25.0.
 
 ```powershell
 pnpm.cmd install --frozen-lockfile
 pnpm.cmd dev
 ```
 
-Development: **http://localhost:5173**. On macOS/Linux replace `pnpm.cmd` with `pnpm`. Stop with Ctrl+C. If pnpm reports an unexpected store after moving the checkout, reinstall dependencies in the current folder; do not change global pnpm settings.
+Open **http://localhost:5173**. macOS/Linux users can use `pnpm` instead of `pnpm.cmd`.
 
-### Build or run from source
+### Production builds
+
+```powershell
+pnpm.cmd build:pages
+pnpm.cmd preview:pages
+```
+
+The static output is `pages-dist/`. The GitHub Pages base path is `/saturn/`.
+
+For the Worker-compatible Vinext build:
 
 ```powershell
 pnpm.cmd build
 pnpm.cmd start
 ```
 
-Open **http://127.0.0.1:8787**. Output: `dist/client/` and `dist/server/`, including `dist/server/wrangler.json`. Keep both folders together. `start` runs the built Worker locally and does not deploy. Vinext's route-classification notice is informational. No installer is generated.
+Open **http://127.0.0.1:8787**. Keep `dist/client/` and `dist/server/` together. This starts a local Worker, not a deployment.
 
-## Usage
-
-- **Daily plan:** add a task with AM/PM scheduling. Tasks sort by time. Check to complete, remove with the trash button, and undo the last removal while the tab is open.
-- **Saving:** tasks and mood are stored in this browser on this origin. Your plan stays until you remove its items; midnight does not erase it. No account, cloud sync, or daily archive is provided. Clearing site data or changing browser/port creates a different storage context. Save failures show a warning. Corrupt saved data is not silently overwritten. Keep the tab open if saving fails.
-- **Weather:** search a city, choose its region/country, or explicitly use device location. Refresh retries the selected location. Temperatures use Fahrenheit, wind uses mph, and missing precipitation is labeled unavailable. Failed refreshes retain the last successful reading with a timestamp. No fabricated weather is shown.
-- **Mood:** select one of five moods; it remains until changed.
-- **Focus:** start, pause, resume, or reset a 25-minute session. Elapsed time catches up after background-tab throttling.
-- **Breathing:** four-second inhale, hold, exhale, and rest cues guide a 60-second reset. Pause/continue or begin again after completion.
-- **Magic 8 Ball:** ask a question for encouragement. Answers are playful prompts, not predictions. Built-in and AI answers are labeled. Failed requests provide offline encouragement.
-
-Timers reset when the page reloads and do not send notifications. Navigation stays at the top. Keyboard focus, labeled controls, reduced motion, and solid mobile/reduced-transparency fallbacks are included.
-
-## Services and credentials
-
-No variables are required for the default app. GitHub Pages uses built-in encouragement unless the public `SATURN_AFFIRMATION_URL` is configured; the optional AI endpoint runs only on Cloudflare. See [deployment instructions](docs/deployment.md). City searches and coordinates go directly to Open-Meteo. Location permission is requested only after pressing **Use location**. Tasks and mood stay in browser storage.
-
-The keyless Open-Meteo integration is for **non-commercial** use and includes attribution. See its [documentation](https://open-meteo.com/en/docs) and [terms](https://open-meteo.com/en/terms). Commercial distribution needs an appropriate subscription and a server-side integration for paid credentials. Never put a secret weather key in browser code.
-
-The optional AI path uses server-only Worker bindings and an IP rate limiter. Production keys belong in Cloudflare secrets (`pnpm exec wrangler secret put OPENAI_API_KEY --name saturn`), never GitHub Pages variables or build artifacts. For local Worker testing, create a git-ignored `.dev.vars` file at the root:
-
-```dotenv
-OPENAI_API_KEY=your_server_side_key
-OPENAI_MODEL=gpt-5
-```
-
-`OPENAI_MODEL` is optional; the existing default is `gpt-5`. For the built server, use `pnpm.cmd start --env-file .dev.vars` to explicitly supply the local file. When configured with the rate-limit binding and client-IP header, questions are sent through `/api/affirmation` to OpenAI. The key stays server-side. Missing credentials, timeouts, and provider failures use built-in encouragement. `.env*` and `.dev.vars*` are ignored by Git; never commit real credentials. AI-provider success remains unverified without a valid key.
-
-## Deployment and validation
-
-Published through GitHub Pages at **https://scryingorb.github.io/saturn/**. See [deployment instructions](docs/deployment.md) for Cloudflare setup, optional server-side AI, custom domains, and reproducible checks.
+## Verification
 
 ```powershell
 pnpm.cmd test
@@ -85,24 +69,12 @@ pnpm.cmd check:cloudflare
 node --experimental-strip-types scripts/check-weather.mjs
 ```
 
-Production verification covers both builds, static asset paths and secret scans, the Cloudflare deployment dry run, production HTTP responses, CORS and invalid API input, and live Open-Meteo geocoding/forecast requests. Fourteen automated tests cover storage persistence across separate Web Storage processes, corrupt/denied/full storage, scheduling, timer catch-up, missing weather values, and server-only AI behavior with a mock provider.
+The redesign was checked against the approved interactive prototype on desktop and mobile. Its automated tests cover planner storage and migration, scheduling, timers, and existing service contracts. Browser checks exercise task editing and undo, calendar navigation, focus and breathing, preferences, weather failure handling, storage safety, and responsive widths.
 
-No computer-use or interactive browser automation was used for this deployment. Browser layout, device geolocation/permission UI, and a real AI-provider response remain outside this verification. The Cloudflare configuration is ready; live Worker deployment requires Cloudflare authentication.
+## Privacy and deployment
 
-## Source
+City searches and requested coordinates go directly to Open-Meteo; location permission is requested only when you choose it. The app retains the last successful reading when applicable and does not invent live weather. The keyless Open-Meteo service is for non-commercial use; see its [documentation](https://open-meteo.com/en/docs) and [terms](https://open-meteo.com/en/terms).
 
-- `app/page.tsx`: dashboard and feature flows
-- `app/globals.css`: glass styling and responsive fallbacks
-- `app/api/affirmation/route.ts`, `server/affirmation.ts`: server-only optional AI and built-in replies
-- `vite.pages.config.ts`, `static/main.tsx`: static GitHub Pages build
-- `wrangler.json`, `.github/workflows/`: deployment configuration
-- `lib/saturn.ts`: validated task/time/weather helpers
-- `tests/saturn.test.mjs`: focused behavior tests
-- `public/favicon.svg`: Saturn icon
-- `scripts/`, `build/`, `vite.config.ts`: existing runtime
+The redesigned Ask Saturn interface is local-only. The repository retains the separately optional, server-side affirmation API for Worker deployments; it is not used by the redesigned interface. No secrets are needed for the planner or static build. Do not commit real credentials or publish server output to GitHub Pages. See [deployment details](docs/deployment.md) for the existing Worker endpoint, optional credential configuration, and reproducible production checks.
 
-The accidental nested project under `app/` was removed, leaving one application and dependency manifest.
-
-## Project Status
-
-Functional web prototype with GitHub Pages publishing and an optional Cloudflare Worker. No desktop package or GitHub release is provided.
+Built with React 19, TypeScript, Vite/Vinext and browser storage; published with GitHub Pages. Designed and developed by William Stinson.

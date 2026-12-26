@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf6e9"><meta name="description" content="The design of Saturn, a daily planner and focus timer by William Stinson.">
+<title>Saturn — A daily planner and focus timer by William Stinson</title>
+<link rel="icon" href="../assets/saturn.svg">
+<link rel="stylesheet" href="study.css">
+
+</head>
+<body>
+<header class="bar"><div class="bar-inner">
+ <a class="logo" href="#start"><img src="../assets/saturn.svg" alt="">Saturn<span>Design story</span></a>
+ <nav><button id="motion" aria-pressed="false">Pause motion</button><a class="try" href="../">Try Saturn</a></nav>
+</div><div id="read"></div></header>
+<main id="start">
+<section data-board="01-Saturn" class="hero">
+ <div class="sky"></div>
+ <div class="titleBlock"><div class="overline"><span>William Stinson</span><i></i> Product design</div>
+ <h1>Saturn</h1><p>A daily planner <em>&amp;</em> focus timer</p></div>
+ <figure class="introScreen big"><img src="img/today.webp" alt="The new Saturn planner. Today’s schedule is next to a 25-minute focus timer set in an illustrated mountain landscape."></figure>
+ <div class="signature"><span>UX/UI redesign</span><span class="pin"></span><span>Responsive web app</span><span class="pin"></span><span>2026</span></div>
+</section>
+<section data-board="02-Original" class="audit paper pad">
+ <div class="auditCopy">
+  <div class="cap">The original app</div>
+  <h2>I picked a task.<br><em>Now what?</em></h2>
+  <p class="lead">I built Saturn to plan my day and focus on one task at a time. At 10:30, I could see what to sketch next. Where could I start a session for it?</p>
+  <div class="note"><b>1</b><p>A weather search sat beside my schedule, even when I hadn’t picked a city.</p></div>
+  <div class="note"><b>2</b><p>The timer sat below the entire plan. It ran independently, so I couldn’t tell which task I was timing.</p></div>
+ </div>
+ <figure class="before big"><img src="img/original.webp" alt="The original Saturn interface with a large empty weather panel above the standalone timer."><b class="p1">1</b><b class="p2">2</b></figure>
+</section>
+<section data-board="03-Layouts" class="concept pad">
+ <div class="cap">Layout exploration</div>
+ <h2>Where should the <em>timer</em> live?</h2>
+ <div class="compare">
+  <article><div class="draft fixedTimer" aria-hidden="true"></div><h3>A fixed bar</h3><p>A timer at the bottom stays in view, but it covers part of the list and leaves the task picker a step away.</p></article>
+  <article><div class="draft paired" aria-hidden="true"></div><h3>Beside the plan <i class="pick">Selected</i></h3><p>Putting play on each row gives the timer a task name. Weather moves up to the date, ready when I need it.</p></article>
+ </div>
+</section>
+<section data-board="04-Start-focus" class="launch pad">
+ <div class="split"><div><div class="cap">Today</div><h2>From plan to <em>play.</em></h2></div>
+  <p>Press play beside “Sketch onboarding flow” to start 25 minutes on that task. The list stays open, and the timer carries the task name into Focus.</p></div>
+ <figure class="demo big" id="demo"><img src="img/today.webp" alt="The redesigned Today screen. Play on an unfinished task starts the countdown in place."><img class="on" src="img/running.webp" alt=""><div id="ping"></div><svg id="cursor" viewBox="0 0 44 50" aria-hidden="true"><path fill="#153c30" stroke="#fffdf0" stroke-width="3" stroke-linejoin="round" d="M5 3L39 28L23 29L16 44Z"/></svg></figure>
+</section>
+<section data-board="05-Focus" class="focus pad dark">
+ <div class="cap">Focus mode</div>
+ <h2>A change of <em>scenery.</em></h2>
+ <p>Expand the timer and the rest of the list falls away. Switch from daylight to nightfall without losing a second of the session.</p>
+ <div class="duo">
+  <figure class="day big"><img src="img/focus.webp" alt="Daylight focus screen, 21 minutes and 56 seconds left for Sketch onboarding flow."></figure>
+  <figure class="night big"><img src="img/night.webp" alt="Nightfall shows the same task and time against a deep teal sky and lake."></figure>
+ </div>
+</section>
+<section data-board="06-Breathing" class="reset pad dark">
+ <div class="rings" aria-hidden="true"></div>
+ <figure class="phone big"><img src="img/phone-breathe.webp" alt="A glowing orb marks the inhale phase in the one-minute guided breathing view."></figure>
+ <div class="breakCopy">
+  <div class="cap">Box breathing</div>
+  <h2>A minute <br>to <em>breathe.</em></h2>
+  <p>Starting a breathing break pauses the focus timer. A glowing circle expands and contracts, with a word for each four-second phase.</p>
+  <ol class="phases"><li>Inhale</li><li>Hold</li><li>Exhale</li><li>Rest</li></ol>
+  <p>When the minute ends, the task and remaining time are waiting in Focus. You decide when to resume.</p>
+ </div>
+</section>
+<section data-board="07-Mood-check" class="feeling pad">
+ <div class="cap">Mood check-in</div>
+ <h2>How are you <em>feeling?</em></h2>
+ <div class="friends"></div>
+ <p>I gave each mood a shape, a face and a name. A soft cloud reads as calm. A jagged star feels scattered. Tap once to check in, or tap again to clear it.</p>
+ <div id="playMood" aria-live="polite">Try a face</div>
+</section>
+<section data-board="08-Visual-identity" class="identity paper pad">
+ <div class="cap">Visual identity</div>
+ <div class="split">
+  <h2>A field guide <br>to <em>Saturn.</em></h2>
+  <p>I borrowed the colors of an alpine sunset for the interface. Warm paper holds the plan. Pine marks actions. A pop of orange ties the wordmark to the planet.</p>
+ </div>
+ <div class="type">
+  <article><div>Fraunces <span>Headings</span></div><strong>Good morning,<br><em>William.</em></strong></article>
+  <article><div>DM Sans <span>Controls &amp; time</span></div><strong>25:00</strong><small>Sketch onboarding flow</small></article>
+ </div>
+ <div class="paint">
+  <div style="--sw:#173e33;color:#fffdf0">Pine <span>#173E33</span></div>
+  <div style="--sw:#a1cdb2">Sage <span>#A1CDB2</span></div>
+  <div style="--sw:#f8f8f2">Paper <span>#F8F8F2</span></div>
+  <div style="--sw:#f8d2ac">Apricot <span>#F8D2AC</span></div>
+  <div style="--sw:#ec6532;color:#26190b">Poppy <span>#EC6532</span></div>
+ </div>
+</section>
+<section data-board="09-On-mobile" class="mobile pad">
+ <div class="split"><div><div class="cap">On mobile</div><h2>In your <em>pocket.</em></h2></div>
+ <p>On a narrow screen, the timer comes first. Editing opens over the plan, and the four main views stay within reach along the bottom.</p></div>
+ <div class="devices">
+  <figure class="phone big"><img src="img/phone.webp" alt="Mobile Today view with the timer above the schedule."></figure>
+  <figure class="phone big"><img src="img/phone-edit.webp" alt="Editor for the task Sketch onboarding flow, with date, time and category."></figure>
+  <figure class="phone big"><img src="img/phone-night.webp" alt="A night session on a phone with bottom navigation."></figure>
+ </div>
+</section>
+<section data-board="10-Design-review" class="review paper pad">
+ <div class="cap">Feedback &amp; reviews</div>
+ <h2>What changed in <em>review.</em></h2>
+ <p class="intro">I tried the desktop and mobile layouts in a browser and checked what happened when I changed my mind halfway through a task.</p>
+ <div class="review-grid">
+  <article><h3>Switching tasks</h3><p>A stray tap could cost a running session. Saturn asks before switching tasks and explains that the timer will reset.</p></article>
+  <article><h3>A crowded header</h3><p>“Check weather” clipped on a small phone. Now the label shortens to “Weather,” then yields to the icon at the narrowest widths.</p></article>
+  <article><h3>Taking a break</h3><p>I checked the handoff with 24:51 left on the timer. A minute of breathing later, the same task still had 24:51 remaining.</p></article>
+ </div>
+ <div class="next"><div class="cap">Next usability test</div><p>Can someone start a task, take a break and find their way back <em>without a hint?</em></p></div>
+</section>
+<section data-board="11-Saturn-at-night" class="end dark">
+ <div class="endCopy"><img src="../assets/saturn.svg" alt=""><h2>Thanks for<br><em>stopping by.</em></h2>
+ <p>William Stinson <span>·</span> Product design</p></div>
+</section>
+</main>
+<footer class="bar"><div class="bar-inner"><a href="#start">Back to top</a><a class="try" href="../">Try Saturn</a></div></footer>
+<dialog id="zoom"><button aria-label="Close image">×</button><div><img alt=""></div></dialog>
+<div id="cover" hidden><div class="sky"></div><div class="titleBlock"><h1>Saturn</h1><p>Daily planner <em>&amp;</em> focus timer</p></div><figure><img src="img/today.webp" alt=""></figure></div>
+<script src="../moods.js"></script>
+<script src="study.js"></script></body></html>

@@ -1,10 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f8f8f2",
+};
+
 export const metadata: Metadata = {
-  title: "Saturn — Plan your day. Find your calm.",
+  title: "Saturn — Daily planner and focus timer",
   description:
-    "A weather-aware daily planner with mood check-ins, focus tools, breathing resets, and a positive Magic 8 Ball.",
+    "Plan your day, focus on a task, check in with your mood and take a guided breathing break.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
